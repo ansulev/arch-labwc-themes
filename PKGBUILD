@@ -1,12 +1,17 @@
-# Maintainer: Aditya Shakya <adi1090x@gmail.com>
+# Maintainer: Angel Sulev <angel@ansulev.com>
+# Fork of archcraft-openbox-themes by Aditya Shakya <adi1090x@gmail.com>, GPL-3.0.
+# Theme sources are modified from upstream: branding removed, roster trimmed.
 
-pkgname=archcraft-openbox-themes
+pkgname=ansulev-openbox-themes
 pkgver=1.0
-pkgrel=0
-pkgdesc="Openbox themes for Archcraft"
+pkgrel=1
+pkgdesc="Openbox window decoration themes — ANSULEV workspace"
 arch=('any')
-url="https://github.com/archcraft-os/archcraft-openbox-themes"
+url="https://github.com/ansulev/arch-labwc-themes"
 license=('GPL3')
+# Same /usr/share/themes namespace as upstream, so the two cannot coexist.
+provides=('archcraft-openbox-themes')
+conflicts=('archcraft-openbox-themes')
 options=(!strip !emptydirs)
 
 prepare() {
