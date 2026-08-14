@@ -1,4 +1,5 @@
-# Default ANSULEV Dark Theme
+# OB-Hack — openbox/labwc window decoration theme
+# ANSULEV workspace · adapted from archcraft
 
 # Fonts
 window.active.label.text.font:shadow=n

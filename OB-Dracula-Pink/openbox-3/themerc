@@ -1,4 +1,7 @@
-#-- Random OB Theme -----------------------------------------------
+# OB-Dracula-Pink — openbox/labwc window decoration theme
+# ANSULEV workspace · adapted from archcraft
+
+#-- Window geometry -----------------------------------------------
 padding.width: 10
 padding.height: 10
 window.client.padding.width: 0

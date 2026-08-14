@@ -1,6 +1,5 @@
-## Openbox Theme ##################################################
-## ANSULEV workspace ##############################################
-## ############# ##################################################
+# OB-Orchis-PL — openbox/labwc window decoration theme
+# ANSULEV workspace · adapted from archcraft
 
 #-- Window geometry -----------------------------------------------
 padding.width: 8

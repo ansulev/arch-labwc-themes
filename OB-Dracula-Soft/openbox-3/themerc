@@ -1,6 +1,5 @@
-## Openbox Theme ##################################################
-## ANSULEV workspace ##############################################
-## ############# ##################################################
+# OB-Dracula-Soft — openbox/labwc window decoration theme
+# 2026-08-15 · Angel Sulev · ANSULEV Group
 
 #-- Random OB Theme -----------------------------------------------
 padding.width: 10

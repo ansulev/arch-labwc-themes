@@ -1,11 +1,8 @@
-## Openbox Theme ##################################################
-## ANSULEV workspace ##############################################
-## ############# ##################################################
+# OB-Rosepine-Dark-Moon — openbox/labwc window decoration theme
+# 2026-08-15 · Angel Sulev · ANSULEV Group
 
-## Built from the Rosepine-Dark-Moon GTK theme's own gtk.css; every colour below
-## is measured from it, none taken from the upstream Rose Pine palette. Geometry
-## and the 12x12 button masks come from the OB-Catppuccin-Mocha family, which 16
-## themes in this repo share.
+# Colours measured from the Rosepine-Dark-Moon GTK theme's own gtk.css, not the
+# upstream Rose Pine palette. Geometry and 12x12 masks from OB-Catppuccin-Mocha.
 
 #-- Window geometry -----------------------------------------------
 padding.width: 8

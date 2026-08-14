@@ -1,6 +1,5 @@
-## Openbox Theme ##################################################
-## ANSULEV workspace ##############################################
-## ############# ##################################################
+# OB-Arc-Flat — openbox/labwc window decoration theme
+# 2026-08-15 · Angel Sulev · ANSULEV Group
 
 #-- Window geometry -----------------------------------------------
 padding.width: 10
