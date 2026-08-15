@@ -31,9 +31,11 @@ prepare() {
 	for _theme in "$startdir"/OB-*/; do
 		_theme=$(basename "$_theme")
 		[[ -d "$startdir/$_theme/openbox-3" ]] || continue
-		cp -af "$startdir/$_theme" "$srcdir/$_theme"
+		# -T and --force keep prepare() re-runnable: makepkg -f reuses $srcdir,
+		# and without them a rebuild nests the copy and aborts on the 4K dir.
+		cp -aTf "$startdir/$_theme" "$srcdir/$_theme"
 		python "$startdir"/scale_openbox_theme.py \
-			"$startdir/$_theme" "$srcdir/$_theme-4K" --factor 2
+			"$startdir/$_theme" "$srcdir/$_theme-4K" --factor 2 --force
 		# Fails the build on any mismatched pixel or metric.
 		python "$startdir"/scale_openbox_theme.py \
 			"$startdir/$_theme" "$srcdir/$_theme-4K" --factor 2 --verify

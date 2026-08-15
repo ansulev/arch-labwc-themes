@@ -1,0 +1,17 @@
+pkgbase = ansulev-openbox-themes
+	pkgver = 1.0
+	pkgrel = 1
+	url = https://github.com/ansulev/arch-labwc-themes
+	arch = any
+	license = GPL3
+	makedepends = python
+	options = !strip
+	options = !emptydirs
+
+pkgname = ansulev-openbox-themes
+	pkgdesc = Openbox and labwc window decoration themes — ANSULEV workspace
+	provides = archcraft-openbox-themes
+	conflicts = archcraft-openbox-themes
+
+pkgname = ansulev-openbox-themes-4k
+	pkgdesc = Openbox and labwc window decoration themes at 2x — ANSULEV workspace, for 4K panels
