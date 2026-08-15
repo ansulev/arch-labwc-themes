@@ -1,47 +1,65 @@
 # Maintainer: Angel Sulev <angel@ansulev.com>
 
-pkgname=ansulev-openbox-themes
+# Two packages from one build. Install whichever the machine needs — they share
+# no file and never conflict, since the 4K themes carry their own names.
+#   ansulev-openbox-themes      25 themes at 1x   — 1920x1080 and below
+#   ansulev-openbox-themes-4k   the same 25 at 2x — 4K panels
+#
+# The -4K variants are generated here, never stored. Openbox theme metrics and
+# XBM masks are device pixels: Xft.dpi scales the titlebar font but leaves
+# padding, borders and buttons physically tiny on a 4K panel. rc.xml font sizes
+# must NOT be doubled — the font is already correct.
+
+pkgbase=ansulev-openbox-themes
+pkgname=('ansulev-openbox-themes' 'ansulev-openbox-themes-4k')
 pkgver=1.0
 pkgrel=1
-pkgdesc="Openbox and labwc window decoration themes — ANSULEV workspace, with 4K variants"
 arch=('any')
 # NOTE: the remote is still named arch-labwc-themes while this repo holds openbox
 # themes. Renaming the repo and this url is one change, tracked in BACKLOG.
 url="https://github.com/ansulev/arch-labwc-themes"
 license=('GPL3')
 makedepends=('python')
-provides=('archcraft-openbox-themes')
-conflicts=('archcraft-openbox-themes')
 options=(!strip !emptydirs)
-# Collected and repackaged from Arch and AUR sources. The individual themes derive
-# from their own upstream projects — Arc, Adapta, Nordic, Dracula, Catppuccin,
-# Gruvbox, Everforest, Kanagawa, Tokyonight, Orchis, Qogir, Sweet, Material,
-# Fluent, Juno and others — each under its own licence. OB-Arc-Flat and
-# OB-Dracula-Soft are Angel's own.
-
-# The -4K variants are generated here, never stored: openbox theme metrics and XBM
-# masks are device pixels, so Xft.dpi scales the titlebar font but leaves padding,
-# borders and buttons physically tiny on a 4K panel. Storing them would duplicate
-# every theme in git for no gain.
+# Repackaged from Arch and AUR sources. The themes derive from their own upstream
+# projects — Arc, Nordic, Dracula, Catppuccin, Gruvbox, Everforest, Kanagawa,
+# Tokyonight, Nightfox, Fluent and others — each under its own licence.
+# OB-Arc-Flat, OB-Dracula-Soft and OB-Rosepine-Dark-Moon are Angel's own.
 
 prepare() {
 	local _theme
-	while read -r _theme; do
-		[[ -z "$_theme" || "$_theme" == \#* ]] && continue
-		[[ -d "$startdir/$_theme/openbox-3" ]] || { echo "no such theme: $_theme" >&2; return 1; }
+	for _theme in "$startdir"/OB-*/; do
+		_theme=$(basename "$_theme")
+		[[ -d "$startdir/$_theme/openbox-3" ]] || continue
 		cp -af "$startdir/$_theme" "$srcdir/$_theme"
 		python "$startdir"/scale_openbox_theme.py \
 			"$startdir/$_theme" "$srcdir/$_theme-4K" --factor 2
 		# Fails the build on any mismatched pixel or metric.
 		python "$startdir"/scale_openbox_theme.py \
 			"$startdir/$_theme" "$srcdir/$_theme-4K" --factor 2 --verify
-	done < "$startdir"/themes.list
+	done
 }
 
-package() {
+_install_themes() {
 	local _themesdir="$pkgdir"/usr/share/themes
 	install -d "$_themesdir"
-	cp -a "$srcdir"/OB-* "$_themesdir"
+	cp -a "$@" "$_themesdir"
 	find "$_themesdir" -type d -exec chmod 755 {} +
 	find "$_themesdir" -type f -exec chmod 644 {} +
+}
+
+package_ansulev-openbox-themes() {
+	pkgdesc="Openbox and labwc window decoration themes — ANSULEV workspace"
+	provides=('archcraft-openbox-themes')
+	conflicts=('archcraft-openbox-themes')
+	local _t
+	for _t in "$srcdir"/OB-*/; do
+		[[ "$_t" == *-4K/ ]] && continue
+		_install_themes "${_t%/}"
+	done
+}
+
+package_ansulev-openbox-themes-4k() {
+	pkgdesc="Openbox and labwc window decoration themes at 2x — ANSULEV workspace, for 4K panels"
+	_install_themes "$srcdir"/OB-*-4K
 }
