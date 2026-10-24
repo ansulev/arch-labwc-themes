@@ -1,6 +1,6 @@
 # ansulev-openbox-themes
 
-Openbox window decoration themes for the ANSULEV workspace — 80 `OB-*` themes
+Openbox window decoration themes for the Ansulev Lab workspace — 80 `OB-*` themes
 installed to `/usr/share/themes`, selected with `obconf` or by setting
 `<theme><name>` in `rc.xml`.
 
