@@ -2,8 +2,8 @@
 
 # Two packages from one build. Install whichever the machine needs — they share
 # no file and never conflict, since the 4K themes carry their own names.
-#   ansulev-openbox-themes      25 themes at 1x   — 1920x1080 and below
-#   ansulev-openbox-themes-4k   the same 25 at 2x — 4K panels
+#   ansulev-openbox-themes      24 themes at 1x   — 1920x1080 and below
+#   ansulev-openbox-themes-4k   the same 24 at 2x — 4K panels
 #
 # The -4K variants are generated here, never stored. Openbox theme metrics and
 # XBM masks are device pixels: Xft.dpi scales the titlebar font but leaves
@@ -12,7 +12,7 @@
 
 pkgbase=ansulev-openbox-themes
 pkgname=('ansulev-openbox-themes' 'ansulev-openbox-themes-4k')
-pkgver=1.0
+pkgver=1.1
 pkgrel=1
 arch=('any')
 # NOTE: the remote is still named arch-labwc-themes while this repo holds openbox
@@ -24,7 +24,8 @@ options=(!strip !emptydirs)
 # Repackaged from Arch and AUR sources. The themes derive from their own upstream
 # projects — Arc, Nordic, Dracula, Catppuccin, Gruvbox, Everforest, Kanagawa,
 # Tokyonight, Nightfox, Fluent and others — each under its own licence.
-# OB-Arc-Flat, OB-Dracula-Soft and OB-Rosepine-Dark-Moon are Angel's own.
+# OB-Arc-Flat and OB-Dracula-Soft are Angel's own. OB-Rosepine-Dark-Moon was dropped in 1.1
+# with its GTK theme (ansulev-gtk-themes 1.7).
 
 prepare() {
 	local _theme
